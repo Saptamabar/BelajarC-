@@ -14,3 +14,6 @@ Console.WriteLine();
 Console.WriteLine("Info Mobil");
 mobil.infomobil();
 mobil.nyalakan_mesin();
+
+//buat sebuah class motor yang mewarisi class kendaraan kemudian tambahkan atribute jenis (motor bebek / sport)
+//class motor memiliki method infomotor() yang menampilkan informasi motor
