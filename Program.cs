@@ -1,99 +1,57 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
-
-//tipedata namavariabel
-int angka;
-string instring;
-//angka decimal
-double tes = 1.566;
-//char
-char k = 's';
-//boolean
-bool bolean;
-
-//Operator aritmatika
-int angka1 = 5;
-int angka2 = 6;
-
-Console.WriteLine(angka1 + angka2);
-Console.WriteLine(angka2 / angka1);
-Console.WriteLine(angka1 * angka2);
-Console.WriteLine(angka1 - angka2);
-Console.WriteLine(angka2 % angka1);
-
-
-bool boolean1 = true;
-bool boolean2 = false;
-Console.WriteLine(boolean2 && boolean1);
-Console.WriteLine(boolean2 || boolean1);
-
-//Operator kondisi
-if (boolean2)
+﻿class Program
 {
-    Console.WriteLine("Kondisi benar");
-}
-else if (boolean1)
-{
-    Console.WriteLine("Kondisi 2 benar");
-}
-else
-{
-    Console.WriteLine("Kondisi salah");
+    public static void Main()
+    {
+        Rekening rekening = new Rekening("202","Raka",1000000000);
+        rekening.Tampilkaninfo();
+        rekening.Setor(200000);
+        rekening.Tampilkaninfo();
+        rekening.Tarik(1000000000);
+        rekening.Tampilkaninfo();
+
+    }
 }
 
-//Tipe data List
-List<string> Asprak = new List<string>();
+//Soal Nomer 2
 
-Asprak.Add("Raka");
-Asprak.Add("Sapta");
-Asprak.Remove("Raka");
-
-Console.WriteLine(Asprak[0]);
-
-
-//Looping
-angka = 0;
-
-while (angka < 5)
+class Rekening
 {
-    angka++;
-    Console.WriteLine(angka);
-}
+    private string NomerRek { get; }
+    private string NamaPemilik { get; set; } 
+    private double Saldo { get; set; } 
 
-//Looping for
-for (int i = 0; i < 10; i++)
-{
-    Console.WriteLine(i);
+    public Rekening(string norek,string pemilik, double saldo)
+    {
+        this.NomerRek = norek;
+        this.NamaPemilik = pemilik;
+        this.Saldo = saldo;
+    }
+    public void Setor(double Jumlah)
+    {
+        if(Jumlah > 0)
+        {
+            this.Saldo += Jumlah;
+        }
+        else
+        {
+            Console.WriteLine("Setor tidak boleh kurang dari 0");
+        }
+    }
+    public void Tarik(double Jumlah)
+    {
+        if (Jumlah < this.Saldo)
+        {
+            this.Saldo -= Jumlah;
+        }
+        else
+        {
+            Console.WriteLine("Saldo belum mencukupi");
+        }
+    }
+    public void Tampilkaninfo()
+    {
+        Console.WriteLine($"No rek : {this.NomerRek}");
+        Console.WriteLine($"Nama pemilik : {this.NamaPemilik}");
+        Console.WriteLine($"Jumlah saldo : {this.Saldo}");
+    }
 }
-
-//looping foreach
-List<string> mahasiswa = new List<string>();
-mahasiswa.Add("Adya");
-mahasiswa.Add("Djo");
-foreach (string siswa in mahasiswa)
-{
-    Console.WriteLine(siswa);
-}
-
-//fungsi
-void Fungsi(string param1)
-{
-    Console.WriteLine(param1);
-}
-
-string Fungsistr()
-{
-    Console.WriteLine("Fungsi str");
-    return "STr";
-}
-
-int Fungsiint()
-{
-    Console.WriteLine("Fungsi int");
-    return 0;
-}
-
-Fungsi("Fungsi void");
-string hasil = Fungsistr();
-Console.WriteLine(hasil);
-Fungsiint();
