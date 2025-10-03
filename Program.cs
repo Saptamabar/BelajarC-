@@ -1,99 +1,162 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+﻿var kuda = new Kuda("Kuda");
+var burung = new Burung("Burung");
+var ikan = new Ikan("Ikan");
 
-//tipedata namavariabel
-int angka;
-string instring;
-//angka decimal
-double tes = 1.566;
-//char
-char k = 's';
-//boolean
-bool bolean;
+var Mawar = new Mawar("Merah", "Mawar Kuburan", "Mawar");
 
-//Operator aritmatika
-int angka1 = 5;
-int angka2 = 6;
+Console.WriteLine("Kuda");
+kuda.Bernafas();
+kuda.Bergerak();
+kuda.Makan();
+kuda.Ekskresi();
 
-Console.WriteLine(angka1 + angka2);
-Console.WriteLine(angka2 / angka1);
-Console.WriteLine(angka1 * angka2);
-Console.WriteLine(angka1 - angka2);
-Console.WriteLine(angka2 % angka1);
+Console.WriteLine("\nBERGERAK");
+kuda.Bergerak();
+burung.Bergerak();
+ikan.Bergerak();
 
+Console.WriteLine("\nBERSUARA");
+kuda.Bersuara();
+burung.Bersuara();
+ikan.Bersuara();
 
-bool boolean1 = true;
-bool boolean2 = false;
-Console.WriteLine(boolean2 && boolean1);
-Console.WriteLine(boolean2 || boolean1);
+Console.WriteLine("\nINFO");
+kuda.GetInfo();
+burung.GetInfo();
+ikan.GetInfo();
 
-//Operator kondisi
-if (boolean2)
+Console.WriteLine("\nImplementasi Interface");
+Mawar.BerkembangBiak();
+Mawar.Bernafas();
+Mawar.Ekskresi();
+Mawar.Makan();
+
+public interface IMahlukHidup
 {
-    Console.WriteLine("Kondisi benar");
-}
-else if (boolean1)
-{
-    Console.WriteLine("Kondisi 2 benar");
-}
-else
-{
-    Console.WriteLine("Kondisi salah");
+    void Makan();
+    void BerkembangBiak();
+    void Bernafas();
+    void Ekskresi();
 }
 
-//Tipe data List
-List<string> Asprak = new List<string>();
-
-Asprak.Add("Raka");
-Asprak.Add("Sapta");
-Asprak.Remove("Raka");
-
-Console.WriteLine(Asprak[0]);
-
-
-//Looping
-angka = 0;
-
-while (angka < 5)
+public abstract class Tumbuhan : IMahlukHidup
 {
-    angka++;
-    Console.WriteLine(angka);
+    public string Nama { get; set; }
+
+    public void BerkembangBiak()
+    {
+        Console.WriteLine($"{this.Nama} sedang Berkembang");
+    }
+
+    public void Bernafas()
+    {
+        Console.WriteLine($"{this.Nama} sedang bernafas");
+    }
+
+    public void Ekskresi()
+    {
+        Console.WriteLine($"{this.Nama} Sedang Mengeluarkan Zat Sisa");
+    }
+
+    public void Makan()
+    {
+        Console.WriteLine($"{this.Nama} Sedang Berfotosintesis");
+    }
 }
 
-//Looping for
-for (int i = 0; i < 10; i++)
+public class Mawar : Tumbuhan
 {
-    Console.WriteLine(i);
+    public string warna { get; set; }
+    public string jenis { get; set; }
+    public Mawar(string warna, string jenis, string nama)
+    {
+        this.warna = warna;
+        this.jenis = jenis;
+        this.Nama = nama;
+    }
 }
 
-//looping foreach
-List<string> mahasiswa = new List<string>();
-mahasiswa.Add("Adya");
-mahasiswa.Add("Djo");
-foreach (string siswa in mahasiswa)
+public abstract class Hewan
 {
-    Console.WriteLine(siswa);
+    public string Nama { get; set; }
+
+    public Hewan(string nama)
+    {
+        this.Nama = nama;
+    }
+
+    //method kontrak
+    public abstract void Bergerak();
+    public abstract void Bersuara();
+
+    //method umum
+    public void GetInfo()
+    {
+        Console.WriteLine($"Hewan ini bernama {Nama}");
+    }
 }
 
-//fungsi
-void Fungsi(string param1)
+public class Kuda : Hewan,IMahlukHidup
 {
-    Console.WriteLine(param1);
+    public Kuda(string nama) : base(nama) { }
+
+    public override void Bergerak()
+    {
+        Console.WriteLine($"{Nama} berlari");
+    }
+
+    public void BerkembangBiak()
+    {
+        Console.WriteLine($"{Nama} berkembang biak dan memiliki anak");
+    }
+
+    public void Bernafas()
+    {
+        Console.WriteLine($"{Nama} sedang bernafas");
+    }
+
+    public override void Bersuara()
+    {
+        Console.WriteLine($"{Nama} bersuara Hiiiiih!");
+    }
+
+    public void Ekskresi()
+    {
+        Console.WriteLine($"{Nama} sedang berak");
+    }
+
+    public void Makan()
+    {
+        Console.WriteLine($"{Nama} sedang makan");
+    }
 }
 
-string Fungsistr()
+public class Burung : Hewan
 {
-    Console.WriteLine("Fungsi str");
-    return "STr";
+    public Burung(string nama) : base(nama) { }
+
+    public override void Bergerak()
+    {
+        Console.WriteLine($"{Nama} terbang");
+    }
+
+    public override void Bersuara()
+    {
+        Console.WriteLine($"{Nama} bersuara Cuittt cuittt!");
+    }
 }
 
-int Fungsiint()
+public class Ikan : Hewan
 {
-    Console.WriteLine("Fungsi int");
-    return 0;
-}
+    public Ikan(string nama) : base(nama) { }
 
-Fungsi("Fungsi void");
-string hasil = Fungsistr();
-Console.WriteLine(hasil);
-Fungsiint();
+    public override void Bergerak()
+    {
+        Console.WriteLine($"{Nama} berenang");
+    }
+
+    public override void Bersuara()
+    {
+        Console.WriteLine($"{Nama} tidak bersuara");
+    }
+}
