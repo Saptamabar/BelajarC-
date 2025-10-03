@@ -1,99 +1,154 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+﻿// aggregation (dari luar)
+var buku_uud = new Buku("UUD 1945", "Jokowi");
+var buku_laskar_pelangi = new Buku("Laskar Pelangi", "Andrea Hirata");
+var rak_buku_1 = new RakBuku(20, 30);
+rak_buku_1.list_buku.Add(buku_uud);
+rak_buku_1.list_buku.Add(buku_laskar_pelangi);
 
-//tipedata namavariabel
-int angka;
-string instring;
-//angka decimal
-double tes = 1.566;
-//char
-char k = 's';
-//boolean
-bool bolean;
+// composition (dari dalam)
+//var mesin_dunlop = new MesinMobil("dunlop", true);
+//var mobil = new Mobil("merah", 180, "Hyundai Corolla");
 
-//Operator aritmatika
-int angka1 = 5;
-int angka2 = 6;
+//Jadwal jadwalKelasA = new Jadwal("jadwalKelasA");
+//siswa siswa1 = new siswa { Nama = "Erik" };
+//siswa siswa2 = new siswa { Nama = "Raka" };
+//mataPelajaran mataPelajaran1 = new mataPelajaran { NamaMapel = "Matematika", Waktu = "Selasa, 07.00" };
+//mataPelajaran mataPelajaran2 = new mataPelajaran { NamaMapel = "IPA", Waktu = "Rabu, 09.00" };
+//jadwalKelasA.TambahmataPelajaran(mataPelajaran1);
+//jadwalKelasA.TambahmataPelajaran(mataPelajaran2);
+//jadwalKelasA.Tambahsiswa(siswa1);
+//jadwalKelasA.Tambahsiswa(siswa2);
 
-Console.WriteLine(angka1 + angka2);
-Console.WriteLine(angka2 / angka1);
-Console.WriteLine(angka1 * angka2);
-Console.WriteLine(angka1 - angka2);
-Console.WriteLine(angka2 % angka1);
+//jadwalKelasA.tampilkaninfo();
+
+CPU CPU = new CPU("Intel");
+Komputer komputer = new Komputer("ROG",CPU);
+komputer.TampilkanInfo();
 
 
-bool boolean1 = true;
-bool boolean2 = false;
-Console.WriteLine(boolean2 && boolean1);
-Console.WriteLine(boolean2 || boolean1);
-
-//Operator kondisi
-if (boolean2)
+// aggregation (dari luar)
+class Buku
 {
-    Console.WriteLine("Kondisi benar");
-}
-else if (boolean1)
-{
-    Console.WriteLine("Kondisi 2 benar");
-}
-else
-{
-    Console.WriteLine("Kondisi salah");
+    string judul;
+    string penulis;
+
+    public Buku(string judul, string penulis)
+    {
+        this.judul = judul;
+        this.penulis = penulis;
+    }
 }
 
-//Tipe data List
-List<string> Asprak = new List<string>();
-
-Asprak.Add("Raka");
-Asprak.Add("Sapta");
-Asprak.Remove("Raka");
-
-Console.WriteLine(Asprak[0]);
-
-
-//Looping
-angka = 0;
-
-while (angka < 5)
+class RakBuku
 {
-    angka++;
-    Console.WriteLine(angka);
+    public List<Buku> list_buku = new();
+    int panjang;
+    int lebar;
+
+    public RakBuku(int panjang, int lebar)
+    {
+        this.panjang = panjang;
+        this.lebar = lebar;
+    }
 }
 
-//Looping for
-for (int i = 0; i < 10; i++)
+// composition (dari dalam)
+class Mobil
 {
-    Console.WriteLine(i);
+    //Supir;
+    //List<Penumpang>;
+    MesinMobil mesin = new MesinMobil("Dunlop", true);
+    string warna;
+    int kecepatan_max;
+    string merk;
+
+    public Mobil(string warna, int kecepatan_max, string merk)
+    {
+        this.warna = warna;
+        this.kecepatan_max = kecepatan_max;
+        this.merk = merk;
+    }
+
+    public void mengemudi()
+    {
+        Console.WriteLine($"mobil dikemudikan dengan mesin {this.mesin}");
+    }
 }
 
-//looping foreach
-List<string> mahasiswa = new List<string>();
-mahasiswa.Add("Adya");
-mahasiswa.Add("Djo");
-foreach (string siswa in mahasiswa)
+class MesinMobil
 {
-    Console.WriteLine(siswa);
+    string merk;
+    bool kondisi;
+
+    public MesinMobil(string merk, bool kondisi) { this.merk = merk; }
 }
 
-//fungsi
-void Fungsi(string param1)
+class siswa
 {
-    Console.WriteLine(param1);
+    public string Nama;
 }
 
-string Fungsistr()
+class mataPelajaran
 {
-    Console.WriteLine("Fungsi str");
-    return "STr";
+    public string NamaMapel;
+    public string Waktu;
 }
 
-int Fungsiint()
+class Jadwal
 {
-    Console.WriteLine("Fungsi int");
-    return 0;
+    public string Nama;
+    public List<siswa> siswas = new List<siswa>();
+    public List<mataPelajaran> mataPelajarans = new List<mataPelajaran>();
+    public Jadwal(string nama)
+    {
+        this.Nama = nama;
+    }
+
+    public void Tambahsiswa(siswa siswa)
+    {
+        this.siswas.Add(siswa);
+    }
+    public void TambahmataPelajaran(mataPelajaran mataPelajaran)
+    {
+        this.mataPelajarans.Add(mataPelajaran);
+    }
+    public void tampilkaninfo()
+    {
+        Console.WriteLine($"--jadwal {this.Nama}--");
+        Console.WriteLine("Daftar Siswa : ");
+        foreach (siswa siswa in siswas) {
+            Console.WriteLine($"Nama : {siswa.Nama}");
+        }
+        Console.WriteLine("Daftar MataPelajaran : ");
+        foreach (mataPelajaran mataPelajaran in this.mataPelajarans)
+        {
+            Console.WriteLine($"Nama : {mataPelajaran.NamaMapel}");
+            Console.WriteLine($"Jam : {mataPelajaran.Waktu}");
+        }
+
+    }
 }
 
-Fungsi("Fungsi void");
-string hasil = Fungsistr();
-Console.WriteLine(hasil);
-Fungsiint();
+class CPU
+{
+    public string Model;
+    public CPU(string model)
+    {
+        this.Model = model;
+    }
+}
+
+class Komputer
+{
+    public string Nama;
+    public CPU CPU;
+    public Komputer(string Nama, CPU cpu)
+    {
+        this .Nama = Nama;
+        this.CPU = cpu;
+    }
+    public void TampilkanInfo()
+    {
+        Console.WriteLine($"Komputer {this.Nama} CPU {this.CPU.Model}");
+    }
+}
